@@ -10,13 +10,13 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<title>BikesBr — Cidade sobre duas rodas | v1.9</title>
+<title>BikesBr — Cidade sobre duas rodas | v1.19</title>
 <style>
-:root{--glass:rgba(8,18,27,.78);--line:rgba(255,255,255,.17);--gold:#ffd45a}
+:root{--glass:rgba(7,20,29,.82);--line:rgba(255,255,255,.24);--gold:#ffd45a}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;min-height:100dvh;overflow:hidden;background:#8ec8df;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;color:#fff;touch-action:none;overscroll-behavior:none}
 #game{position:fixed;inset:0;width:100vw;height:100%;height:100dvh}canvas{display:block;width:100%;height:100%;touch-action:none}
 #hud{position:absolute;inset:0;pointer-events:none}
-.panel{background:var(--glass);border:1px solid var(--line);backdrop-filter:none;border-radius:14px;padding:9px 12px;box-shadow:0 5px 22px #0018}
+.panel{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:14px;padding:9px 12px;box-shadow:0 7px 26px #0019,inset 0 1px 0 #ffffff16}
 #brand{position:absolute;top:12px;left:12px;font-weight:900;letter-spacing:.4px;font-size:18px}
 #stats{position:absolute;top:12px;right:12px;display:flex;gap:7px;align-items:center;font-size:13px}
 #mission{position:absolute;top:65px;left:12px;max-width:min(280px,70vw);font-size:12px;line-height:1.35}
@@ -42,7 +42,8 @@ button:active,.held{transform:scale(.96);background:#246078}
 .control.wide{width:68px;height:68px;background:#124b5de8}
 #hint{position:absolute;bottom:104px;left:50%;transform:translateX(-50%);font-size:11px;color:#fff;text-shadow:0 1px 4px #000;white-space:nowrap}
 #overlay{position:absolute;inset:0;background:#06121bd9;display:flex;align-items:center;justify-content:center;padding:16px;pointer-events:auto}
-.modal{width:min(440px,100%);max-height:88vh;overflow:auto;background:#102431;border:1px solid #ffffff30;border-radius:20px;padding:20px;box-shadow:0 18px 70px #0009}
+.modal{position:relative;width:min(440px,100%);max-height:88vh;overflow:auto;background:#102431;border:1px solid #ffffff30;border-radius:20px;padding:20px;box-shadow:0 18px 70px #0009}
+.modal-close{position:absolute;top:10px;right:10px;width:38px;height:38px;padding:0;border-radius:50%;font-size:23px;line-height:1;background:#b52f38;color:#fff;border:1px solid #ffffff66;z-index:5;display:flex;align-items:center;justify-content:center}
 .modal h1{margin:0 0 5px;font-size:27px}.muted{color:#b9cbd3;font-size:13px;line-height:1.45}
 .modal .row{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0}
 .modal button{flex:1;min-width:120px;padding:12px}
@@ -63,7 +64,7 @@ button:active,.held{transform:scale(.96);background:#246078}
  <div id="brand" class="panel">🚲 BikesBr</div>
  <div id="stats" class="panel"><span>🪙 <b id="money">0</b></span><span>🚴 <b id="bikeName">Urbana</b></span></div>
  <div id="mission" class="panel"><b>TRABALHO</b><br><span id="missionText">Abra Trabalhar, aceite uma entrega e siga o marcador amarelo.</span></div>
- <div id="actions"><button id="shopBtn">🛒 Loja</button><button id="wardrobeBtn">👕 Guarda-roupa</button><button id="workBtn">💼 Trabalhar</button></div>
+ <div id="actions"><button id="shopBtn">🛒 Loja</button><button id="wardrobeBtn">👕 Guarda-roupa</button><button id="workBtn">💼 Trabalhar</button><button id="mapBtn">🗺️ Mapa</button></div>
  <div id="speed" class="panel"><div style="display:flex;align-items:baseline;gap:5px"><strong id="speedNum">0</strong><span>km/h</span></div><div id="speedTrack"><div id="speedFill"></div></div><div id="speedScale">0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;40&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;80</div></div>
  <div id="hint">Pedale e segure EMPINAR para levantar a frente</div>
  <div id="controls">
@@ -84,20 +85,21 @@ button:active,.held{transform:scale(.96);background:#246078}
   <h1>BikesBr</h1>
   <div class="muted">Sua cidade, sua bicicleta, seu caminho. Explore uma cidade brasileira em 3D, pedale, faça entregas, ganhe moedas e personalize sua bike. Versão otimizada para celulares, com cidade ampla e controles responsivos.</div>
   <div class="row"><button id="startBtn">▶ JOGAR</button><button id="menuShopBtn">🛒 BICICLETAS</button></div>
-  <div class="muted">Versão 1.11 • Entregas mais longas e desafiadoras.</div>
+  <div class="muted">Versão 1.19 • Dois mapas: cidade e favela.</div>
  </div>
  <div class="modal hidden" id="shopMenu">
+  <button id="backBtn" class="modal-close" type="button" aria-label="Fechar loja">×</button>
   <h1>🛒 Loja de bicicletas</h1><p class="muted">Escolha uma bicicleta. Você começa com a Urbana gratuita.</p>
   <div id="bikeChoices"></div>
   <div class="code-box"><b>🎁 Código secreto</b><div class="muted">Digite um código para desbloquear uma recompensa especial.</div><input id="secretCode" type="text" placeholder="Digite o código aqui" autocomplete="off" autocapitalize="characters"><button id="redeemCodeBtn">Resgatar código</button></div>
-  <div class="row"><button id="backBtn">Voltar</button></div>
  </div>
  <div class="modal hidden" id="wardrobeMenu">
+  <button id="closeWardrobeX" class="modal-close" type="button" aria-label="Fechar guarda-roupa">×</button>
   <h1>👕 Guarda-roupa</h1>
   <p class="muted">Escolha as cores da camisa e da calça do ciclista. A mudança aparece na hora.</p>
   <div class="choice"><div><b>👕 Cor da camisa</b><br><span class="muted">Escolha uma cor</span></div><input id="shirtColor" type="color" value="#256b9c" style="width:58px;height:42px;border:0;background:transparent"></div>
   <div class="choice"><div><b>👖 Cor da calça</b><br><span class="muted">Escolha uma cor</span></div><input id="pantsColor" type="color" value="#252c36" style="width:58px;height:42px;border:0;background:transparent"></div>
-  <div class="row"><button id="defaultOutfitBtn">Roupa padrão</button><button id="closeWardrobeBtn">Salvar e voltar</button></div>
+  <div class="row"><button id="defaultOutfitBtn">Roupa padrão</button></div>
  </div>
  <div class="modal hidden" id="workMenu">
   <h1>💼 Central de entregas</h1>
@@ -109,10 +111,11 @@ button:active,.held{transform:scale(.96);background:#246078}
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
 (()=>{
-// BikesBr v1.9 — otimização de desempenho, colisões locais e destinos válidos para entregas.
+// BikesBr v1.18 — botão X no topo da loja.
 const $=id=>document.getElementById(id);
 const overlay=$('overlay'), mainMenu=$('mainMenu'), shopMenu=$('shopMenu'), workMenu=$('workMenu');
 let scene,camera,renderer,clock,player,bikePivot,bikeHeading,bikeTilt,bikeGroup,riderGroup,frontWheel,rearWheel,marker,cameraLook;
+let shopReturnTo='game';
 function readOwned(){try{const v=JSON.parse(localStorage.getItem('bikesbr_owned')||'["Urbana"]');return Array.isArray(v)?v.filter(x=>typeof x==='string'):['Urbana'];}catch(e){return ['Urbana'];}}
 let speed=0,heading=0,money=Math.max(0,Number(localStorage.getItem('bikesbr_money'))||0),owned=readOwned(),bike=localStorage.getItem('bikesbr_bike')||'Urbana';
 let active=false,delivery=false,destination=null,steer=0,throttle=false,braking=false,wheelieHeld=false,wheelieAngle=0;
@@ -134,7 +137,7 @@ function playPedalStart(){
  // Som da catraca removido; mantém apenas o grave ao começar a pedalar.
 }
 let outfit={shirt:localStorage.getItem('bikesbr_shirt')||'#256b9c',pants:localStorage.getItem('bikesbr_pants')||'#252c36'};
-// Texturas procedurais para dar mais definição ao asfalto, concreto e gramado.
+// Texturas procedurais apenas para concreto e gramado; o asfalto fica liso.
 function makeNoiseTexture(base, speckle, count, repeatX, repeatY){
  const canvas=document.createElement('canvas');canvas.width=256;canvas.height=256;
  const ctx=canvas.getContext('2d');ctx.fillStyle=base;ctx.fillRect(0,0,256,256);
@@ -149,16 +152,10 @@ function makeNoiseTexture(base, speckle, count, repeatX, repeatY){
  return tex;
 }
 function applyWorldTextures(){
- // Asfalto totalmente liso: sem textura, bolinhas ou riscos. As faixas brancas
- // continuam separadas em meshes próprios e permanecem visíveis.
- mats.road.map=null;
- mats.road.color.set(0x3b3f42);
- mats.road.roughness=1;
- mats.road.metalness=0;
- mats.road.needsUpdate=true;
- // Mantém textura leve nas calçadas e no gramado para preservar o visual da cidade.
- const concrete=makeNoiseTexture('#aaa79f','#f0eee7',100,12,12);
- const grassTex=makeNoiseTexture('#55794b','#b1c77a',260,32,32);
+ // Asfalto sem textura: superfície lisa e uniforme, mantendo o tom escuro.
+ mats.road.map=null;mats.road.color.set(0x30363a);mats.road.roughness=.96;mats.road.needsUpdate=true;
+ const concrete=makeNoiseTexture('#aaa79f','#f0eee7',260,12,12);
+ const grassTex=makeNoiseTexture('#55794b','#b1c77a',420,32,32);
  mats.side.map=concrete;mats.side.color.set(0xffffff);mats.side.roughness=.98;mats.side.needsUpdate=true;
  mats.grass.map=grassTex;mats.grass.color.set(0xffffff);mats.grass.roughness=1;mats.grass.needsUpdate=true;
 }
@@ -170,7 +167,7 @@ function addBuildingCollider(c){
  const minZ=Math.floor(c.minZ/COLLIDER_CELL),maxZ=Math.floor(c.maxZ/COLLIDER_CELL);
  for(let ix=minX;ix<=maxX;ix++)for(let iz=minZ;iz<=maxZ;iz++){const key=ix+','+iz;let bucket=colliderGrid.get(key);if(!bucket){bucket=[];colliderGrid.set(key,bucket);}bucket.push(c);}
 }
-let cityGroup=null;
+let cityGroup=null, favelaGroup=null, currentMap="cidade", cityColliderSnapshot=[] , favelaColliderSnapshot=[];
 const bikes=[
  {name:'Urbana',price:0,color:0x20b7a5,desc:'Bicicleta urbana de passeio',label:'Urbana'},
  {name:'Naja',price:180,color:0xe64a35,desc:'Mountain bike inspirada na Hupi Naja',label:'Naja'},
@@ -263,17 +260,17 @@ function makeBike(){
 
 }
 function init(){
- scene=new THREE.Scene();scene.background=new THREE.Color(0x9bd4ed);scene.fog=new THREE.Fog(0xb7d9e5,375,945);
- camera=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,1300);
- const cores=navigator.hardwareConcurrency||2;const mem=navigator.deviceMemory||2;const isLowPower=cores<=4||mem<=3;const renderScale=isLowPower?.78:1.0;frameStep=isLowPower?42:33;renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:'high-performance',stencil:false,depth:true,preserveDrawingBuffer:false});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,renderScale));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;renderer.shadowMap.enabled=false;renderer.info.autoReset=true;renderer.setClearColor(0x9bd4ed);
+ scene=new THREE.Scene();scene.background=new THREE.Color(0x79b9dc);scene.fog=new THREE.Fog(0xc5dce5,430,1180);
+ camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,1800);
+ const cores=navigator.hardwareConcurrency||4;const mem=navigator.deviceMemory||4;const isLowPower=cores<=4||mem<=3;const renderScale=isLowPower?1.15:1.5;frameStep=isLowPower?34:24;renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance',stencil:false,depth:true,preserveDrawingBuffer:false});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,renderScale));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.28;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.info.autoReset=true;renderer.setClearColor(0x9bd4ed);
  $('game').appendChild(renderer.domElement);applyWorldTextures();
  cityGroup=new THREE.Group();cityGroup.name='Cidade ampliada 3x — otimizada';scene.add(cityGroup);
- scene.add(new THREE.HemisphereLight(0xe8f7ff,0x596747,2.15));
- const ambient=new THREE.AmbientLight(0xffffff,.14);scene.add(ambient);
- let fillLight=new THREE.DirectionalLight(0xd9edff,1.15);fillLight.position.set(18,16,22);scene.add(fillLight);
- let sun=new THREE.DirectionalLight(0xfff1d4,2.8);sun.position.set(-35,58,-28);sun.castShadow=false;sun.target.position.set(0,0,0);scene.add(sun);scene.add(sun.target);
+ scene.add(new THREE.HemisphereLight(0xdff3ff,0x59604a,1.45));
+ const ambient=new THREE.AmbientLight(0xffffff,.48);scene.add(ambient);
+ let fillLight=new THREE.DirectionalLight(0xd9edff,1.25);fillLight.position.set(18,24,22);scene.add(fillLight);
+ let sun=new THREE.DirectionalLight(0xffe3bd,3.0);sun.position.set(-42,72,-38);sun.castShadow=renderer.shadowMap.enabled;sun.target.position.set(0,0,0);sun.shadow.mapSize.set(isLowPower?1024:2048,isLowPower?1024:2048);sun.shadow.camera.left=-175;sun.shadow.camera.right=175;sun.shadow.camera.top=175;sun.shadow.camera.bottom=-175;sun.shadow.camera.near=1;sun.shadow.camera.far=260;sun.shadow.bias=-0.00018;sun.shadow.normalBias=.025;scene.add(sun);scene.add(sun.target);
  // Céu em degradê com horizonte mais claro para dar profundidade à cidade.
- const skyCanvas=document.createElement('canvas');skyCanvas.width=2;skyCanvas.height=256;const skyCtx=skyCanvas.getContext('2d');const skyGrad=skyCtx.createLinearGradient(0,0,0,256);skyGrad.addColorStop(0,'#397eae');skyGrad.addColorStop(.48,'#83c3df');skyGrad.addColorStop(1,'#e4e5d2');skyCtx.fillStyle=skyGrad;skyCtx.fillRect(0,0,2,256);const skyTex=new THREE.CanvasTexture(skyCanvas);skyTex.colorSpace=THREE.SRGBColorSpace;const skyDome=new THREE.Mesh(new THREE.SphereGeometry(1100,20,12),new THREE.MeshBasicMaterial({map:skyTex,side:THREE.BackSide,depthWrite:false}));scene.add(skyDome);
+ const skyCanvas=document.createElement('canvas');skyCanvas.width=2;skyCanvas.height=256;const skyCtx=skyCanvas.getContext('2d');const skyGrad=skyCtx.createLinearGradient(0,0,0,256);skyGrad.addColorStop(0,'#286b9f');skyGrad.addColorStop(.38,'#65add4');skyGrad.addColorStop(.76,'#b9dce7');skyGrad.addColorStop(1,'#f4dfbd');skyCtx.fillStyle=skyGrad;skyCtx.fillRect(0,0,2,256);const skyTex=new THREE.CanvasTexture(skyCanvas);skyTex.colorSpace=THREE.SRGBColorSpace;const skyDome=new THREE.Mesh(new THREE.SphereGeometry(1100,20,12),new THREE.MeshBasicMaterial({map:skyTex,side:THREE.BackSide,depthWrite:false}));scene.add(skyDome);
  // Disco solar suave e nuvens distantes para dar profundidade ao horizonte.
  const sunDisc=new THREE.Mesh(new THREE.SphereGeometry(5,12,8),new THREE.MeshBasicMaterial({color:0xffefc2}));sunDisc.position.set(-65,48,-105);scene.add(sunDisc);
  const cloudMat=new THREE.MeshStandardMaterial({color:0xffffff,roughness:1,transparent:true,opacity:.78});
@@ -291,37 +288,71 @@ function init(){
  for(let x=-324;x<=324;x+=27){box(8,.11,720,mats.road,x,-.04,0);box(720,.11,8,mats.road,0,-.04,x)}
  // Prédios otimizados: geometrias e instâncias compartilhadas.
  // A cidade mantém o tamanho 3x, mas usa poucos lotes de desenho.
- const colors=[0xe2b78d,0xd8dce0,0xd9a5a0,0xe5d7a8,0xaac4c8,0xc3b4d7,0xd4c0a8,0xb7c7b5];
+ const colors=[0xe8c49e,0xd9e0df,0xdba9a0,0xe9d8aa,0xa9c8c9,0xc6b9d7,0xd7c3a8,0xb9cdb8,0xd7b77f,0xb8c9d9];
  const buildingGeo=new THREE.BoxGeometry(8.2,1,8.2);
- const buildingMats=colors.map(color=>new THREE.MeshStandardMaterial({color,roughness:.9}));
+ const wallCanvas=document.createElement('canvas');wallCanvas.width=256;wallCanvas.height=256;const wallCtx=wallCanvas.getContext('2d');const plaster=wallCtx.createLinearGradient(0,0,256,256);plaster.addColorStop(0,'#e5dfd1');plaster.addColorStop(.5,'#c9c5ba');plaster.addColorStop(1,'#b8b6ad');wallCtx.fillStyle=plaster;wallCtx.fillRect(0,0,256,256);for(let n=0;n<2600;n++){wallCtx.fillStyle=Math.random()>.5?'rgba(255,255,255,.075)':'rgba(35,42,43,.055)';const x=Math.random()*256,y=Math.random()*256;wallCtx.fillRect(x,y,1+Math.random()*3,1+Math.random()*3);}for(let y=0;y<256;y+=64){wallCtx.fillStyle='rgba(65,70,68,.13)';wallCtx.fillRect(0,y,256,3);wallCtx.fillStyle='rgba(255,255,255,.20)';wallCtx.fillRect(0,y+3,256,2);}for(let x=0;x<256;x+=64){wallCtx.fillStyle='rgba(70,72,70,.045)';wallCtx.fillRect(x,0,2,256);}
+ const wallTexture=new THREE.CanvasTexture(wallCanvas);wallTexture.colorSpace=THREE.SRGBColorSpace;wallTexture.wrapS=wallTexture.wrapT=THREE.RepeatWrapping;wallTexture.anisotropy=Math.min(renderer.capabilities.getMaxAnisotropy(),8);
+ const buildingMats=colors.map(color=>new THREE.MeshStandardMaterial({color,map:wallTexture,roughness:.88}));
  const buildingBatches=buildingMats.map(mat=>new THREE.InstancedMesh(buildingGeo,mat,1024));
  const buildingCounts=buildingBatches.map(()=>0);
- const windowMat=new THREE.MeshStandardMaterial({color:0x79aebe,roughness:.5,metalness:.04});
- const windowGeo=new THREE.BoxGeometry(1.25,1.15,.07);
- const windowBatch=new THREE.InstancedMesh(windowGeo,windowMat,4200);
+ const windowMat=new THREE.MeshPhysicalMaterial({color:0x4d829b,roughness:.16,metalness:.24,clearcoat:1,clearcoatRoughness:.1});
+ const windowGeo=new THREE.BoxGeometry(1.12,1.38,.09);
+ const windowBatch=new THREE.InstancedMesh(windowGeo,windowMat,25000);
+ const roofBatch=new THREE.InstancedMesh(new THREE.BoxGeometry(8.35,.22,8.35),new THREE.MeshStandardMaterial({color:0x777b78,roughness:.92}),1100);
+ const tankBatch=new THREE.InstancedMesh(new THREE.BoxGeometry(1.15,1.45,1.15),new THREE.MeshStandardMaterial({color:0x9da9a8,roughness:.72,metalness:.12}),500);
+ const balconyMat=new THREE.MeshStandardMaterial({color:0xe8e1d2,metalness:.22,roughness:.62});
+ const balconyDeck=new THREE.InstancedMesh(new THREE.BoxGeometry(2.75,.13,.82),balconyMat,1400);
+ const balconyRail=new THREE.InstancedMesh(new THREE.BoxGeometry(2.75,.075,.075),new THREE.MeshStandardMaterial({color:0x344b55,metalness:.62,roughness:.36}),1400);
+ const balconySide=new THREE.InstancedMesh(new THREE.BoxGeometry(.075,.48,.82),balconyMat,2800);
+ let balconyCount=0,balconySideCount=0;
+ let roofCount=0,tankCount=0;
  const dummy=new THREE.Object3D();let windowCount=0;
  for(let x=-298;x<=298;x+=18)for(let z=-298;z<=298;z+=18){
   if(Math.abs(x)<13||Math.abs(z)<13||Math.abs(x%27)<5||Math.abs(z%27)<5)continue;
   const h=6+Math.random()*12,mi=Math.floor(Math.random()*buildingBatches.length);
-  dummy.position.set(x,h/2,z);dummy.rotation.set(0,0,0);dummy.scale.set(1,h,1);dummy.updateMatrix();
+  const sx=.91+Math.random()*.18,sz=.91+Math.random()*.18;
+  dummy.position.set(x,h/2,z);dummy.rotation.set(0,0,0);dummy.scale.set(sx,h,sz);dummy.updateMatrix();
   buildingBatches[mi].setMatrixAt(buildingCounts[mi]++,dummy.matrix);
   addBuildingCollider({minX:x-4.1,maxX:x+4.1,minZ:z-4.1,maxZ:z+4.1});
-  // Duas janelas em cada face frontal/traseira, em um único lote instanciado.
-  for(const side of [-1,1])for(const wx of [-1.85,1.85]){
-   dummy.position.set(x+wx,Math.min(h-1.4,2.5+Math.floor((h-3)/5)*2.2),z+side*4.16);
-   dummy.scale.set(1,1,1);dummy.updateMatrix();windowBatch.setMatrixAt(windowCount++,dummy.matrix);
+  // Janelas distribuídas em várias alturas e nas quatro fachadas.
+  const floors=Math.min(4,Math.max(1,Math.floor((h-2.2)/3.15)));
+  for(let floor=0;floor<floors;floor++){
+   const wy=Math.min(h-1.1,2.0+floor*3.15);
+   for(const side of [-1,1])for(const wx of [-2.55,-.85,.85,2.55]){
+    dummy.position.set(x+wx,wy,z+side*4.17);dummy.rotation.set(0,0,0);dummy.scale.set(1,1,1);dummy.updateMatrix();windowBatch.setMatrixAt(windowCount++,dummy.matrix);
+    dummy.position.set(x+side*4.17,wy,z+wx);dummy.rotation.set(0,Math.PI/2,0);dummy.updateMatrix();windowBatch.setMatrixAt(windowCount++,dummy.matrix);
+   }
   }
+  // Varandas e guarda-corpos quebram a aparência de caixas lisas e dão escala residencial.
+  if(Math.random()<.62 && h>8){const by=Math.min(h-1.35,3.35+Math.random()*2.5);dummy.position.set(x,by,z+4.43);dummy.rotation.set(0,0,0);dummy.scale.set(1,1,1);dummy.updateMatrix();balconyDeck.setMatrixAt(balconyCount,dummy.matrix);dummy.position.set(x,by+.27,z+4.86);dummy.scale.set(1,1,1);dummy.updateMatrix();balconyRail.setMatrixAt(balconyCount,dummy.matrix);for(const bx of [-1.34,1.34]){dummy.position.set(x+bx,by+.27,z+4.45);dummy.scale.set(1,1,1);dummy.updateMatrix();balconySide.setMatrixAt(balconySideCount++,dummy.matrix);}balconyCount++;}
+  // Platibanda e caixa d'água simples dão volume aos telhados.
+  dummy.position.set(x,h+.11,z);dummy.rotation.set(0,0,0);dummy.scale.set(1,1,1);dummy.updateMatrix();roofBatch.setMatrixAt(roofCount++,dummy.matrix);
+  if(Math.random()<.34){dummy.position.set(x+1.9,h+.92,z-1.8);dummy.scale.set(1,1,1);dummy.updateMatrix();tankBatch.setMatrixAt(tankCount++,dummy.matrix);}
  }
- for(let i=0;i<buildingBatches.length;i++){buildingBatches[i].count=buildingCounts[i];buildingBatches[i].instanceMatrix.needsUpdate=true;cityGroup.add(buildingBatches[i]);}
+ for(let i=0;i<buildingBatches.length;i++){buildingBatches[i].count=buildingCounts[i];buildingBatches[i].instanceMatrix.needsUpdate=true;buildingBatches[i].castShadow=renderer.shadowMap.enabled;buildingBatches[i].receiveShadow=true;cityGroup.add(buildingBatches[i]);}
  windowBatch.count=windowCount;windowBatch.instanceMatrix.needsUpdate=true;cityGroup.add(windowBatch);
- // Árvores low-poly: copa única e tronco, reduzindo bastante os objetos da cena.
- const trunkMat=new THREE.MeshStandardMaterial({color:0x765034,roughness:1});
- const leafMats=[0x286b3b,0x367b42,0x4c8949,0x5b914b].map(color=>new THREE.MeshStandardMaterial({color,roughness:1}));
+ roofBatch.count=roofCount;roofBatch.instanceMatrix.needsUpdate=true;roofBatch.castShadow=renderer.shadowMap.enabled;roofBatch.receiveShadow=true;cityGroup.add(roofBatch);
+ balconyDeck.count=balconyCount;balconyDeck.instanceMatrix.needsUpdate=true;balconyDeck.castShadow=true;balconyDeck.receiveShadow=true;cityGroup.add(balconyDeck);
+ balconyRail.count=balconyCount;balconyRail.instanceMatrix.needsUpdate=true;cityGroup.add(balconyRail);
+ balconySide.count=balconySideCount;balconySide.instanceMatrix.needsUpdate=true;cityGroup.add(balconySide);
+ tankBatch.count=tankCount;tankBatch.instanceMatrix.needsUpdate=true;tankBatch.castShadow=renderer.shadowMap.enabled;cityGroup.add(tankBatch);
+ // Árvores 3D com copa formada por vários volumes arredondados, não uma placa ou cone.
+ const trunkMat=new THREE.MeshStandardMaterial({color:0x765039,roughness:1});
+ const trunkBatch=new THREE.InstancedMesh(new THREE.CylinderGeometry(.17,.27,3.2,9),trunkMat,100);
+ const leafColors=[0x286b3b,0x367b42,0x4c8949,0x5b914b];
+ const leafBatches=leafColors.map(color=>new THREE.InstancedMesh(new THREE.SphereGeometry(1,12,10),new THREE.MeshStandardMaterial({color,roughness:.94}),600));
+ const treeDummy=new THREE.Object3D();let trunkCount=0;const leafCounts=[0,0,0,0];
  for(let i=-324;i<=324;i+=18)for(let side of [-1,1]){
-  const x=side*10,z=i;cylinder(.18,.24,2,trunkMat,x,1,z);
-  const crown=new THREE.Mesh(new THREE.IcosahedronGeometry(1.38,0),leafMats[Math.floor(Math.random()*leafMats.length)]);
-  crown.position.set(x,2.85,z);crown.castShadow=renderer.shadowMap.enabled;cityGroup.add(crown);
+  const x=side*10,z=i,variant=Math.floor(Math.random()*leafBatches.length);
+  treeDummy.position.set(x,1.6,z);treeDummy.rotation.set(0,Math.random()*.5,0);treeDummy.scale.set(1,1,1);treeDummy.updateMatrix();trunkBatch.setMatrixAt(trunkCount++,treeDummy.matrix);
+  const clusters=[
+   [0,3.55,0,1.12,1.18,1.08],[-.72,3.15,.12,.78,.82,.8],[.72,3.18,-.08,.82,.86,.82],
+   [-.18,4.05,-.55,.78,.82,.8],[.22,3.42,.72,.72,.78,.72]
+  ];
+  for(const c of clusters){treeDummy.position.set(x+c[0],c[1],z+c[2]);treeDummy.rotation.set(0,Math.random()*.4,0);treeDummy.scale.set(c[3],c[4],c[5]);treeDummy.updateMatrix();leafBatches[variant].setMatrixAt(leafCounts[variant]++,treeDummy.matrix);}
  }
+ trunkBatch.count=trunkCount;trunkBatch.instanceMatrix.needsUpdate=true;trunkBatch.castShadow=renderer.shadowMap.enabled;trunkBatch.receiveShadow=true;cityGroup.add(trunkBatch);
+ for(let i=0;i<leafBatches.length;i++){leafBatches[i].count=leafCounts[i];leafBatches[i].instanceMatrix.needsUpdate=true;leafBatches[i].castShadow=renderer.shadowMap.enabled;leafBatches[i].receiveShadow=true;cityGroup.add(leafBatches[i]);}
  // Detalhes urbanos: faixas de pedestres, postes e calçadas com acabamento.
  const stripeMat=new THREE.MeshStandardMaterial({color:0xf4f0dc,roughness:.9});
  for(const crossZ of [-14,14]){for(let k=-4;k<=4;k++){box(.85,.035,.22,stripeMat,k*1.15,.055,crossZ);}}
@@ -358,6 +389,45 @@ function init(){
  // Placas de trânsito nas esquinas.
  const signMat=new THREE.MeshStandardMaterial({color:0x28734e,roughness:.55});
  for(let [sx,sz] of [[-9.4,-10],[9.4,10],[-36,9.4],[36,-9.4]]){cylinder(.045,.06,2.8,poleMat,sx,1.4,sz);box(.82,.58,.09,signMat,sx,2.45,sz);box(.52,.045,.1,mats.white,sx,2.45,sz-.055)}
+ // Segundo cenário: comunidade/favela com ruas conectadas e construções próprias.
+ favelaGroup=new THREE.Group();favelaGroup.name='Mapa da favela';scene.add(favelaGroup);favelaGroup.visible=false;
+ const fGround=new THREE.Mesh(new THREE.PlaneGeometry(220,220),new THREE.MeshStandardMaterial({color:0x667653,roughness:1}));fGround.rotation.x=-Math.PI/2;fGround.position.y=-.19;fGround.receiveShadow=true;favelaGroup.add(fGround);
+ const fRoad=new THREE.MeshStandardMaterial({color:0x34383b,roughness:1}),fConcrete=new THREE.MeshStandardMaterial({color:0x9b9990,roughness:1}),fRoof=new THREE.MeshStandardMaterial({color:0x777b7c,metalness:.25,roughness:.72}),fDoor=new THREE.MeshStandardMaterial({color:0x493329,roughness:.9}),fWindow=new THREE.MeshStandardMaterial({color:0x7eb8c9,metalness:.2,roughness:.28});
+ function fbox(w,h,d,mat,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;favelaGroup.add(m);return m;}
+ // Avenida central e ruas transversais: todas se conectam, sem becos terminando em paredes.
+ fbox(11,.13,210,fRoad,0,-.055,0);fbox(210,.13,11,fRoad,0,-.055,0);
+ for(const x of [-84,-56,56,84])fbox(5,.12,210,fRoad,x,-.06,0);
+ for(const z of [-84,-56,56,84])fbox(210,.12,5,fRoad,0,-.06,z);
+ for(const x of [-6,6])fbox(.12,.025,210,new THREE.MeshStandardMaterial({color:0xd7d0b8}),x,.025,0);
+ const houseColors=[0xe5b65f,0xd87558,0x76a7a0,0xc6b8a1,0xb4a0c8,0xe0d5bd,0x8eaa70,0xd18a9b];
+ const houseMats=houseColors.map(c=>new THREE.MeshStandardMaterial({color:c,roughness:.92}));
+ const favelaColliders=[];
+ const coords=[-72,-44,-16,16,44,72];let houseIndex=0;
+ for(const x of coords)for(const z of coords){
+  const w=10+(houseIndex%3),d=9+((houseIndex+1)%3),h=4.2+(houseIndex%4)*.72,mat=houseMats[houseIndex%houseMats.length];
+  fbox(w,h,d,mat,x,h/2,z);
+  // Laje e telhado simples, sem saliências que atrapalhem a circulação.
+  fbox(w+.35,.22,d+.35,fRoof,x,h+.11,z);
+  fbox(.95,1.75,.12,fDoor,x-w*.22,.9,z-d/2-.07);
+  for(const side of [-1,1]){fbox(1.35,1.05,.13,fWindow,x+w*.2,2.25,z+side*(d/2+.075));}
+  if(houseIndex%3===0){fbox(2.4,.18,1.8,fConcrete,x,h+.32,z);fbox(.18,1.1,.18,fConcrete,x-.9,h+.85,z-.65);fbox(.18,1.1,.18,fConcrete,x+.9,h+.85,z-.65);}
+  favelaColliders.push({minX:x-w/2-.55,maxX:x+w/2+.55,minZ:z-d/2-.55,maxZ:z+d/2+.55});houseIndex++;
+ }
+ // Escadarias laterais, muros baixos, postes e caixas d'água dão identidade ao bairro.
+ const stairMat=new THREE.MeshStandardMaterial({color:0xb7b0a3,roughness:1});
+ for(const x of [-94,94])for(let z=-42;z<=42;z+=12){fbox(3,.24,2.4,stairMat,x,.12,z);}
+ const poleMatFav=new THREE.MeshStandardMaterial({color:0x303a40,metalness:.45,roughness:.55});
+ for(const x of [-10,10])for(let z=-90;z<=90;z+=30){const pole=new THREE.Mesh(new THREE.CylinderGeometry(.09,.12,5,8),poleMatFav);pole.position.set(x,2.5,z);favelaGroup.add(pole);fbox(.8,.12,.35,new THREE.MeshStandardMaterial({color:0xffe2a1,emissive:0x9c6a24,emissiveIntensity:.3}),x,4.9,z);}
+ // Guardar colisões separadas para cada mapa.
+ cityColliderSnapshot=buildingColliders.slice();
+ favelaColliderSnapshot=favelaColliders;
+ function loadMapColliders(list){buildingColliders.length=0;colliderGrid.clear();for(const c of list)addBuildingCollider(c);}
+ function switchMap(){
+  if(currentMap==='cidade'){currentMap='favela';cityGroup.visible=false;favelaGroup.visible=true;loadMapColliders(favelaColliderSnapshot);player.position.set(0,0,3);toast('Mapa da favela carregado!');$('mapBtn').textContent='🗺️ Mapa';}
+  else{currentMap='cidade';favelaGroup.visible=false;cityGroup.visible=true;loadMapColliders(cityColliderSnapshot);player.position.set(0,0,3);toast('Mapa da cidade carregado!');$('mapBtn').textContent='🗺️ Mapa';}
+  speed=0;heading=0;bikeHeading.rotation.y=0;camera.position.set(0,4.2,10);cameraLook.set(0,1.05,3);removeMarker();delivery=false;destination=null;$('missionText').textContent='Escolha um trabalho para iniciar uma entrega.';
+ }
+ $('mapBtn').onclick=()=>{if(!player)return;switchMap();};
  player=new THREE.Group();scene.add(player);player.position.set(0,0,3);
  cameraLook=new THREE.Vector3(0,1.1,3);
  makeBike();
@@ -399,8 +469,9 @@ function animate(now=0){
    }
    return false;
   }
-  const nextX=THREE.MathUtils.clamp(player.position.x+moveX,-336,336);
-  const nextZ=THREE.MathUtils.clamp(player.position.z+moveZ,-336,336);
+  const mapLimit=currentMap==='favela'?101:336;
+  const nextX=THREE.MathUtils.clamp(player.position.x+moveX,-mapLimit,mapLimit);
+  const nextZ=THREE.MathUtils.clamp(player.position.z+moveZ,-mapLimit,mapLimit);
   if(!hitsBuilding(nextX,player.position.z))player.position.x=nextX;
   else speed*=.72;
   if(!hitsBuilding(player.position.x,nextZ))player.position.z=nextZ;
@@ -481,16 +552,21 @@ function openModal(which){throttle=false;braking=false;wheelieHeld=false;steer=0
 function closeModal(){overlay.classList.add('hidden');active=true}
 function renderShop(){let wrap=$('bikeChoices');wrap.innerHTML='';bikes.forEach(b=>{let ownedBike=owned.includes(b.name);let el=document.createElement('div');el.className='choice';let info=document.createElement('div');info.innerHTML='<b>'+b.name+' · '+b.label+'</b><br><span style="color:#b9cbd3;font-size:12px">'+b.desc+' • '+(b.price?b.price+' moedas':'Grátis')+'</span>';let btn=document.createElement('button');btn.textContent=bike===b.name?'Em uso':ownedBike?'Selecionar': 'Comprar';btn.onclick=()=>{if(ownedBike){bike=b.name;save();makeBike();renderShop();toast(b.name+' selecionada!')}else if(money>=b.price){money-=b.price;owned.push(b.name);bike=b.name;save();makeBike();renderShop();toast('Bicicleta comprada!')}else toast('Moedas insuficientes! Faça entregas.')};el.append(info,btn);wrap.appendChild(el)})}
 $('startBtn').onclick=async()=>{unlockAudio();closeModal();try{if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('landscape');}catch(e){/* Alguns navegadores só permitem travar a orientação após instalar o app. */}};
-$('shopBtn').onclick=()=>{active=false;renderShop();openModal('shopMenu')};
-$('menuShopBtn').onclick=()=>{renderShop();openModal('shopMenu')};
-$('backBtn').onclick=()=>{if(player){closeModal()}else openModal('mainMenu')};
+$('shopBtn').onclick=()=>{shopReturnTo='game';active=false;renderShop();openModal('shopMenu')};
+$('menuShopBtn').onclick=()=>{shopReturnTo='mainMenu';renderShop();openModal('shopMenu')};
+// O botão X fecha a loja e retorna à tela de onde ela foi aberta.
+$('backBtn').addEventListener('click',e=>{
+ e.preventDefault();e.stopPropagation();
+ if(shopReturnTo==='mainMenu'){openModal('mainMenu');active=false;}
+ else{closeModal();}
+});
 $('redeemCodeBtn').onclick=()=>{const code=$('secretCode').value.trim().toUpperCase();if(code==='123'){money=0;save();$('secretCode').value='';toast('Dinheiro zerado! Seu saldo agora é 0 moedas.')}else if(code==='181115'){money=999999999;save();$('secretCode').value='';toast('Código aceito! Dinheiro infinito desbloqueado! 🪙')}else{toast('Código inválido. Tente novamente.')}};
 $('secretCode').addEventListener('keydown',e=>{if(e.key==='Enter')$('redeemCodeBtn').click()});
 $('wardrobeBtn').onclick=()=>{active=false;$('shirtColor').value=outfit.shirt;$('pantsColor').value=outfit.pants;openModal('wardrobeMenu')};
 $('shirtColor').oninput=()=>{outfit.shirt=$('shirtColor').value;localStorage.setItem('bikesbr_shirt',outfit.shirt);makeBike()};
 $('pantsColor').oninput=()=>{outfit.pants=$('pantsColor').value;localStorage.setItem('bikesbr_pants',outfit.pants);makeBike()};
 $('defaultOutfitBtn').onclick=()=>{$('shirtColor').value='#256b9c';$('pantsColor').value='#252c36';outfit.shirt='#256b9c';outfit.pants='#252c36';localStorage.setItem('bikesbr_shirt',outfit.shirt);localStorage.setItem('bikesbr_pants',outfit.pants);makeBike();toast('Roupa padrão restaurada!')};
-$('closeWardrobeBtn').onclick=()=>closeModal();
+$('closeWardrobeX').onclick=e=>{e.preventDefault();e.stopPropagation();closeModal()};
 $('workBtn').onclick=()=>{active=false;openModal('workMenu')};
 $('closeWorkBtn').onclick=()=>closeModal();
 $('acceptBtn').onclick=()=>{if(!delivery){if(makeMarker()){delivery=true;toast('Entrega aceita! Siga o marcador amarelo.');}}else toast('Você já tem uma entrega ativa. Siga o marcador amarelo.');closeModal()};
